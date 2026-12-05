@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { connectDB, Contact, isEmail, clean } from '@/lib/db';
+import { verifyRecaptcha, clientIp, RECAPTCHA_FAIL_MESSAGE } from '@/lib/recaptcha-server';
 
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
@@ -7,6 +8,15 @@ export async function POST(req: Request) {
     body = await req.json();
   } catch {
     return NextResponse.json({ success: false, message: 'Invalid request' }, { status: 400 });
+  }
+
+  // Honeypot: real visitors never fill this hidden field. Pretend success so bots don't retry.
+  if (clean(body.website, 200)) return NextResponse.json({ success: true });
+
+  const captcha = await verifyRecaptcha(body.recaptchaToken, 'contact', clientIp(req));
+  if (!captcha.ok) {
+    console.warn('Contact form blocked by reCAPTCHA:', captcha.reason);
+    return NextResponse.json({ success: false, message: RECAPTCHA_FAIL_MESSAGE }, { status: 400 });
   }
 
   const name = clean(body.name, 200);

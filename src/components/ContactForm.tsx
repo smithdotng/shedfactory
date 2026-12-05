@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { Send } from 'lucide-react';
 import { advisory } from '@/lib/content';
+import { getRecaptchaToken, loadRecaptcha } from '@/lib/recaptcha-client';
+import RecaptchaNotice from './RecaptchaNotice';
 
 type Variant = 'general' | 'startup' | 'advisory';
 
@@ -15,11 +17,19 @@ export default function ContactForm({ variant = 'general' }: { variant?: Variant
     const form = e.currentTarget;
     const body = Object.fromEntries(new FormData(form).entries());
     setStatus('busy');
+    let recaptchaToken = '';
+    try {
+      recaptchaToken = await getRecaptchaToken('contact');
+    } catch {
+      setStatus('err');
+      setMsg('Our spam check couldn’t load. Please check your connection, refresh the page and try again.');
+      return;
+    }
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...body, type: variant }),
+        body: JSON.stringify({ ...body, type: variant, recaptchaToken }),
       });
       const data = await res.json();
       if (data.success) {
@@ -37,7 +47,11 @@ export default function ContactForm({ variant = 'general' }: { variant?: Variant
   }
 
   return (
-    <form className="form" onSubmit={onSubmit}>
+    <form className="form" onSubmit={onSubmit} onFocus={() => loadRecaptcha().catch(() => {})}>
+      <div className="hp" aria-hidden="true">
+        <label htmlFor="website">Leave this empty</label>
+        <input id="website" name="website" tabIndex={-1} autoComplete="off" />
+      </div>
       <div className="field">
         <label htmlFor="name">Your name *</label>
         <input id="name" name="name" required autoComplete="name" />
@@ -101,6 +115,7 @@ export default function ContactForm({ variant = 'general' }: { variant?: Variant
       {status === 'ok' && <p className="form-note form-note--ok" role="status">{msg}</p>}
       {status === 'err' && <p className="form-note form-note--err" role="alert">{msg}</p>}
       <div className="full">
+        <RecaptchaNotice />
         <button className="btn btn--primary" type="submit" disabled={status === 'busy'}>
           {status === 'busy' ? 'Sending…' : variant === 'startup' ? 'Send my idea' : variant === 'advisory' ? 'Request a consultation' : 'Send message'} <Send size={17} />
         </button>

@@ -64,6 +64,8 @@ npm run dev                  # http://localhost:3000
 | --- | --- |
 | `MONGODB_URI` | Same MongoDB database the Express site used (collections `contacts`, `subscribers`) |
 | `ADMIN_USERNAME`, `ADMIN_PASSWORD` | Required for `/admin`. If either is missing, admin stays locked. |
+| `NEXT_PUBLIC_RECAPTCHA_SITE_KEY`, `RECAPTCHA_SECRET_KEY` | Google reCAPTCHA v3 keys for the contact, startup, Advisory and newsletter forms. If unset, forms work without the check. |
+| `RECAPTCHA_MIN_SCORE` | Optional. Lowest score accepted, 0.0–1.0 (default 0.5). Lower it if real visitors get blocked. |
 | `NEXT_PUBLIC_SITE_URL` | Canonical URL for metadata and the sitemap (default `https://shedfactory.co`) |
 
 ## Deploying

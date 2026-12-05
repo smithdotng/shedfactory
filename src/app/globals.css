@@ -452,3 +452,11 @@ a.work-card { display: block; }
 .advisory-band__item svg { color: var(--peach); flex: none; }
 @media (max-width: 980px) { .advisory-band { grid-template-columns: 1fr; padding: 36px 26px; } }
 @media (max-width: 520px) { .advisory-band__list { grid-template-columns: 1fr; } }
+
+/* reCAPTCHA v3: badge hidden, notice shown under forms (as Google requires) */
+.grecaptcha-badge { visibility: hidden !important; }
+.recaptcha-notice { font-size: 13px; color: var(--muted); margin: 0 0 16px; line-height: 1.5; }
+.recaptcha-notice a { text-decoration: underline; text-underline-offset: 2px; }
+.recaptcha-notice--small { font-size: 12px; margin: 10px 0 0; }
+/* Honeypot field, hidden from people */
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }

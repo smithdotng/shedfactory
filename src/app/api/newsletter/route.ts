@@ -1,11 +1,18 @@
 import { NextResponse } from 'next/server';
 import { connectDB, Subscriber, isEmail } from '@/lib/db';
+import { verifyRecaptcha, clientIp, RECAPTCHA_FAIL_MESSAGE } from '@/lib/recaptcha-server';
 
 export async function POST(req: Request) {
   const body = await req.json().catch(() => ({}));
   const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
   if (!isEmail(email)) {
     return NextResponse.json({ success: false, message: 'Please enter a valid email address.' }, { status: 400 });
+  }
+
+  const captcha = await verifyRecaptcha(body.recaptchaToken, 'newsletter', clientIp(req));
+  if (!captcha.ok) {
+    console.warn('Newsletter sign-up blocked by reCAPTCHA:', captcha.reason);
+    return NextResponse.json({ success: false, message: RECAPTCHA_FAIL_MESSAGE }, { status: 400 });
   }
 
   try {
