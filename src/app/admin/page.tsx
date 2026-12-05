@@ -56,7 +56,7 @@ export default async function Admin() {
               {contacts.map((c) => (
                 <tr key={c._id.toString()}>
                   <td style={{ whiteSpace: 'nowrap' }}>{fmt(c.submittedAt)}</td>
-                  <td>{c.type === 'startup' ? 'Startup' : 'General'}</td>
+                  <td>{c.type === 'startup' ? 'Startup' : c.type === 'advisory' ? 'Advisory' : 'General'}</td>
                   <td>{c.name}<br /><a href={`mailto:${c.email}`} className="muted">{c.email}</a>{c.phone && <><br /><span className="muted">{c.phone}</span></>}</td>
                   <td>{c.subject}{c.stage && <><br /><span className="muted">{c.stage}</span></>}</td>
                   <td style={{ maxWidth: 420, whiteSpace: 'pre-wrap' }}>{c.message}</td>

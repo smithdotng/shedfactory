@@ -3,9 +3,9 @@
 export const site = {
   name: 'Shedfactory',
   legalName: 'Shedfactory Limited',
-  tagline: 'Bringing dreams to digital life',
+  tagline: 'Bringing ideas to life',
   description:
-    'Shedfactory is a digital creative agency and product studio. We build our own platforms — Shed.ng, Diner.ng, Glee.ng, Found.ng, Haulage.ng, 74 Tribe Studios, CareShed and EduInsight — and help founders and companies turn ideas into brands, websites and products.',
+    'Shedfactory is a digital creative agency, product studio and IT consultancy. We build our own platforms — Shed.ng, Diner.ng, Glee.ng, Found.ng, Haulage.ng, 74 Tribe Studios, CareShed and EduInsight — and help founders and companies turn ideas into brands, websites and products. Shedfactory Advisory, our consulting arm, helps organisations plan, buy and run technology well.',
   url: process.env.NEXT_PUBLIC_SITE_URL || 'https://shedfactory.co',
   email: 'hello@shedfactory.co',
   phone: '+44 7526 801286',
@@ -30,7 +30,7 @@ export const site = {
 
 export const stats = [
   { value: '10', label: 'Years of excellence' },
-  { value: '100+', label: 'Dreams brought to life' },
+  { value: '100+', label: 'Ideas brought to life' },
   { value: '25+', label: 'Industries served' },
   { value: '8', label: 'Platforms we own and run' },
 ];
@@ -322,6 +322,104 @@ export const videos: Video[] = [
   },
 ];
 
+export const advisory = {
+  name: 'Shedfactory Advisory',
+  headline: 'Technology decisions, made with confidence.',
+  intro:
+    'Shedfactory Advisory is the IT consulting arm of Shedfactory. We help businesses, schools, charities and public organisations plan, buy and run technology well — from an information systems strategy to the right laptops on every desk.',
+  why: [
+    'Advice from people who design, build and run eight live platforms of their own, so our recommendations come from practice, not theory.',
+    'We recommend what fits your goals and budget — including when the best answer is to make better use of tools you already pay for.',
+    'One partner from strategy to delivery: when you’re ready to act, Shedfactory’s studio can build, and Advisory can oversee other suppliers.',
+  ],
+  offerings: [
+    {
+      icon: 'map',
+      title: 'Information systems strategy',
+      text: 'A clear plan for the systems your organisation needs to grow, aligned with your business goals.',
+      points: ['Current-state review of systems, data and spend', 'Target architecture and roadmap', 'Budgets, priorities and quick wins'],
+    },
+    {
+      icon: 'megaphone',
+      title: 'Social media strategy',
+      text: 'Know which platforms matter for your audience, what to say, and how to measure what works.',
+      points: ['Audience and competitor review', 'Channel plan, content pillars and calendar', 'Tools, workflows and reporting'],
+    },
+    {
+      icon: 'cart',
+      title: 'IT procurement & vendor management',
+      text: 'Buy the right hardware, software and services at the right price, and hold suppliers to what they promised.',
+      points: ['Requirements and specifications', 'Tenders, quotes and vendor evaluation', 'Contract, licence and SLA reviews'],
+    },
+    {
+      icon: 'workflow',
+      title: 'Digital transformation',
+      text: 'Replace paperwork and manual processes with systems your team will actually use.',
+      points: ['Process mapping and automation', 'Choosing between off-the-shelf and custom software', 'Change management and adoption'],
+    },
+    {
+      icon: 'cloud',
+      title: 'Cloud, infrastructure & hosting',
+      text: 'Reliable, right-sized infrastructure — email, files, networks, servers and cloud hosting.',
+      points: ['Cloud migration planning', 'Business email, collaboration and backups', 'Office networks and connectivity'],
+    },
+    {
+      icon: 'shield',
+      title: 'Cybersecurity & data protection',
+      text: 'Practical security and privacy measures, matched to the risks you actually face.',
+      points: ['Security and access reviews', 'Data protection (NDPA 2023, UK GDPR) readiness', 'Policies, staff awareness and incident plans'],
+    },
+    {
+      icon: 'clipboard',
+      title: 'IT audit & health check',
+      text: 'An independent look at your technology: what works, what’s at risk and where money is being wasted.',
+      points: ['Systems, licences and asset inventory', 'Risk and cost findings', 'A prioritised action plan'],
+    },
+    {
+      icon: 'compass',
+      title: 'Fractional CTO & project oversight',
+      text: 'Senior technology leadership on call, without a full-time hire.',
+      points: ['Technology decisions and budgeting', 'Overseeing developers and suppliers', 'Board and investor reporting'],
+    },
+    {
+      icon: 'graduation',
+      title: 'Training & digital skills',
+      text: 'Help your team get the most from the tools you have.',
+      points: ['Staff training on new systems', 'Digital skills for managers and teams', 'Guides and documentation'],
+    },
+  ],
+  steps: [
+    { title: 'Assess', text: 'We listen, review your systems and spend, and understand where you want to go.' },
+    { title: 'Advise', text: 'A clear, costed recommendation in plain language — with options, not jargon.' },
+    { title: 'Act', text: 'We help you procure, implement or oversee the work, or hand over a plan your team can run with.' },
+    { title: 'Review', text: 'We check results against goals and adjust as your organisation grows.' },
+  ],
+  engagements: [
+    { title: 'Health check', text: 'A fixed-scope review of your systems, risks and spend, with a prioritised roadmap at the end.' },
+    { title: 'Project advisory', text: 'Expert support for one strategy, procurement or transformation project, from brief to delivery.' },
+    { title: 'Retained advisor', text: 'An ongoing monthly arrangement: your part-time IT director or fractional CTO, on call.' },
+  ],
+  sectors: ['Small & growing businesses', 'Hospitality', 'Healthcare & care providers', 'Schools & education', 'Logistics', 'Real estate', 'Charities & CICs', 'Public sector'],
+  faqs: [
+    {
+      q: 'How is Advisory different from Shedfactory’s services?',
+      a: 'Advisory helps you decide what to do and buy, and makes sure it gets done well. Our studio services design and build things — websites, apps and brands. You can use either on its own, or both together.',
+    },
+    {
+      q: 'Will you only recommend Shedfactory products?',
+      a: 'No. We recommend whatever fits your needs and budget, whether that’s an existing tool, a third-party product or something built for you.',
+    },
+    {
+      q: 'Do you work with organisations outside Nigeria and the UK?',
+      a: 'Yes. With offices in Abuja and South Yorkshire, we work on site in both countries and remotely everywhere else.',
+    },
+    {
+      q: 'How does an engagement start?',
+      a: 'With a free conversation about where you are and what you need. We then propose a scope, timeline and fee before any work begins.',
+    },
+  ],
+};
+
 export type Service = {
   slug: string;
   title: string;
@@ -362,7 +460,7 @@ export const services: Service[] = [
       'Custom websites, platforms and mobile apps built with modern technology, optimised for speed and great user experience.',
     image: '/assets/images/services/web-development.jpg',
     intro: [
-      'Your website or app is often the first interaction customers have with your brand. It needs to be fast, intuitive and beautiful — a true reflection of your dream.',
+      'Your website or app is often the first interaction customers have with your brand. It needs to be fast, intuitive and beautiful — a true reflection of your idea.',
       'From brochure sites to booking engines, marketplaces and recruitment portals, we design, build, host and maintain digital products that scale with your business. We build and run our own platforms, so we know what production really takes.',
     ],
     offerings: [

@@ -6,7 +6,7 @@ import { site } from '@/lib/content';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} — Digital Creative Agency & Product Studio`, template: `%s | ${site.name}` },
+  title: { default: `${site.name} — Creative Agency, Product Studio & IT Consultancy`, template: `%s | ${site.name}` },
   description: site.description,
   alternates: { canonical: '/', types: { 'application/rss+xml': '/blog/rss.xml' } },
   openGraph: {

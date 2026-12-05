@@ -145,6 +145,7 @@ def main():
     save(split(Image.open(IMG / 'about/shedfactory-team.jpg')), 'about')
     save(badge(cover(Image.open(bg / 'page-header-bg-about.jpg'), focus=(0.62, 0.4))), 'startups')
     save(badge(cover(Image.open(bg / 'main-slider-1-1.jpg'), focus=(0.6, 0.5))), 'services')
+    save(badge(cover(Image.open(bg / 'page-header-bg-service.jpg'), focus=(0.55, 0.5))), 'advisory')
     save(badge(cover(Image.open(bg / 'page-header-bg-contact.jpg'), focus=(0.6, 0.4))), 'contact')
     save(split(Image.open(IMG / 'services/web-development.jpg')), 'blog')
     save(filmstrip([ROOT / 'public/videos/diner-promo-poster.jpg', SRC / 'frames/diner-12.jpg', SRC / 'frames/edu-30.jpg', ROOT / 'public/videos/eduinsight-promo-poster.jpg'], bg=INK), 'videos')

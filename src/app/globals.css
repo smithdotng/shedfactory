@@ -432,3 +432,23 @@ a.work-card { display: block; }
 .video-card__link { font-size: 15px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; }
 .product-video { display: grid; grid-template-columns: minmax(240px, 340px) 1fr; gap: 60px; align-items: center; }
 @media (max-width: 760px) { .product-video { grid-template-columns: 1fr; gap: 32px; } .product-video .video-card { max-width: 340px; } }
+
+/* Advisory */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.chip { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); font-size: 15px; }
+.advisory-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.advisory-card { padding: 32px; border-radius: var(--radius); background: #fff; border: 1px solid var(--cream-2); display: flex; flex-direction: column; }
+.advisory-card__icon { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--grad); color: #1a1208; margin-bottom: 22px; }
+.advisory-card h3 { font-size: 22px; }
+.advisory-card p { color: var(--dark-muted); font-size: 16px; }
+.advisory-card ul { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--cream-2); display: flex; flex-direction: column; gap: 6px; }
+.advisory-card li { font-size: 15px; color: var(--dark-text); padding-left: 18px; position: relative; }
+.advisory-card li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 7px; height: 7px; border-radius: 50%; background: #c4612f; }
+@media (max-width: 980px) { .advisory-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .advisory-grid { grid-template-columns: 1fr; } }
+.advisory-band { display: grid; grid-template-columns: 1.1fr 1fr; gap: 50px; align-items: center; padding: 56px; border-radius: 28px; background: var(--ink-2); border: 1px solid var(--line); position: relative; overflow: hidden; }
+.advisory-band__list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.advisory-band__item { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 14px; background: var(--ink); border: 1px solid var(--line); font-size: 15.5px; }
+.advisory-band__item svg { color: var(--peach); flex: none; }
+@media (max-width: 980px) { .advisory-band { grid-template-columns: 1fr; padding: 36px 26px; } }
+@media (max-width: 520px) { .advisory-band__list { grid-template-columns: 1fr; } }

@@ -2,8 +2,9 @@
 
 import { useState } from 'react';
 import { Send } from 'lucide-react';
+import { advisory } from '@/lib/content';
 
-type Variant = 'general' | 'startup';
+type Variant = 'general' | 'startup' | 'advisory';
 
 export default function ContactForm({ variant = 'general' }: { variant?: Variant }) {
   const [status, setStatus] = useState<'idle' | 'busy' | 'ok' | 'err'>('idle');
@@ -49,7 +50,17 @@ export default function ContactForm({ variant = 'general' }: { variant?: Variant
         <label htmlFor="phone">Phone / WhatsApp</label>
         <input id="phone" name="phone" autoComplete="tel" />
       </div>
-      {variant === 'startup' ? (
+      {variant === 'advisory' ? (
+        <div className="field full">
+          <label htmlFor="area">What do you need help with?</label>
+          <select id="area" name="area" defaultValue={advisory.offerings[0].title}>
+            {advisory.offerings.map((o) => (
+              <option key={o.title}>{o.title}</option>
+            ))}
+            <option>Something else</option>
+          </select>
+        </div>
+      ) : variant === 'startup' ? (
         <div className="field">
           <label htmlFor="stage">Where are you now?</label>
           <select id="stage" name="stage" defaultValue="Just an idea">
@@ -66,14 +77,14 @@ export default function ContactForm({ variant = 'general' }: { variant?: Variant
           <input id="subject" name="subject" />
         </div>
       )}
-      {variant === 'startup' && (
+      {variant !== 'general' && (
         <div className="field full">
-          <label htmlFor="company">Company or project name</label>
+          <label htmlFor="company">{variant === 'advisory' ? 'Organisation' : 'Company or project name'}</label>
           <input id="company" name="company" />
         </div>
       )}
       <div className="field full">
-        <label htmlFor="message">{variant === 'startup' ? 'Tell us about your idea *' : 'Your message *'}</label>
+        <label htmlFor="message">{variant === 'startup' ? 'Tell us about your idea *' : variant === 'advisory' ? 'Tell us about your situation *' : 'Your message *'}</label>
         <textarea
           id="message"
           name="message"
@@ -81,7 +92,9 @@ export default function ContactForm({ variant = 'general' }: { variant?: Variant
           placeholder={
             variant === 'startup'
               ? 'What problem are you solving, who is it for, and what would success look like?'
-              : 'How can we help?'
+              : variant === 'advisory'
+                ? 'What are you trying to achieve, what do you use today, and is there a deadline or budget?'
+                : 'How can we help?'
           }
         />
       </div>
@@ -89,7 +102,7 @@ export default function ContactForm({ variant = 'general' }: { variant?: Variant
       {status === 'err' && <p className="form-note form-note--err" role="alert">{msg}</p>}
       <div className="full">
         <button className="btn btn--primary" type="submit" disabled={status === 'busy'}>
-          {status === 'busy' ? 'Sending…' : variant === 'startup' ? 'Send my idea' : 'Send message'} <Send size={17} />
+          {status === 'busy' ? 'Sending…' : variant === 'startup' ? 'Send my idea' : variant === 'advisory' ? 'Request a consultation' : 'Send message'} <Send size={17} />
         </button>
       </div>
     </form>

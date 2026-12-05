@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
 export default function CtaBand({
-  title = 'Ready to bring your dream to life?',
+  title = 'Ready to bring your idea to life?',
   text = 'Tell us about your idea, brand or product. We’ll reply within 24 hours.',
   href = '/contact',
   label = 'Start your project',

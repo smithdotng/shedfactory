@@ -27,7 +27,7 @@ const contactSchema = new Schema({
   phone: String,
   subject: String,
   message: { type: String, required: true },
-  type: { type: String, default: 'general' }, // 'general' | 'startup'
+  type: { type: String, default: 'general' }, // 'general' | 'startup' | 'advisory'
   company: String,
   stage: String,
   submittedAt: { type: Date, default: Date.now },

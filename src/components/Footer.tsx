@@ -11,7 +11,7 @@ export default function Footer() {
           <div>
             <img src="/assets/images/resources/shedfactory_logo.png" alt="Shedfactory" width={160} height={52} />
             <p className="muted" style={{ marginTop: 18, fontSize: 15, maxWidth: 300 }}>
-              A digital creative agency and product studio. We build our own platforms, and we help founders and companies build theirs.
+              A digital creative agency, product studio and IT consultancy. We build our own platforms, help founders build theirs, and advise organisations on getting technology right.
             </p>
             <div className="social">
               <a href={site.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><SocialIcon name="facebook" /></a>
@@ -36,6 +36,7 @@ export default function Footer() {
               {services.map((s) => (
                 <li key={s.slug}><Link href={`/services/${s.slug}`}>{s.title.replace(' & Identity', '')}</Link></li>
               ))}
+              <li><Link href="/advisory">Shedfactory Advisory</Link></li>
             </ul>
           </div>
           <div>

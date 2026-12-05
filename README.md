@@ -11,6 +11,7 @@ Website for Shedfactory Limited: a digital creative agency and product studio. B
 | `/products` | Shed.ng, Diner.ng, Glee.ng, Found.ng, Haulage.ng, 74 Tribe Studios, CareShed, EduInsight overview |
 | `/products/[slug]` | Individual product pages (`shed`, `diner`, `glee`, `found`, `haulage`, `74-tribe`, `careshed`, `eduinsight`) |
 | `/services` and `/services/[slug]` | Brand strategy, web & app development, UI/UX, digital marketing, content |
+| `/advisory` | Shedfactory Advisory — the IT consulting arm (strategy, social media, procurement, cloud, security, fractional CTO), with a consultation form |
 | `/startups` | Venture building for founders and companies, with an idea-submission form |
 | `/work` | Portfolio |
 | `/contact` | Contact form, offices, WhatsApp, email |
@@ -22,7 +23,7 @@ Old Express URLs (`/brand-strategy`, `/web-development`, `/ui-ux`, `/digital-mar
 
 ## Editing content
 
-Almost all copy — products, services, portfolio, testimonials, FAQs, stats, contact details — lives in **`src/lib/content.ts`**. Edit it there and every page updates. Styles are in `src/app/globals.css`.
+Almost all copy — products, services, Advisory, portfolio, testimonials, FAQs, stats, contact details — lives in **`src/lib/content.ts`**. Edit it there and every page updates. Styles are in `src/app/globals.css`.
 
 ## Writing a blog post
 

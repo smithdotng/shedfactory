@@ -4,6 +4,7 @@ import { products, studio, videos } from '@/lib/content';
 import VideoCard from '@/components/VideoCard';
 import { Stats, ProductCards, ServiceGrid, WorkGrid, Testimonials, Faq, ProcessSteps } from '@/components/Sections';
 import CtaBand from '@/components/CtaBand';
+import AdvisoryBand from '@/components/AdvisoryBand';
 import { getPosts, coverFor, formatDate } from '@/lib/blog';
 
 export default function Home() {
@@ -14,9 +15,9 @@ export default function Home() {
         <div className="hero__glow" />
         <div className="wrap hero__grid">
           <div>
-            <span className="eyebrow">Digital creative agency · Product studio</span>
+            <span className="eyebrow">Creative agency · Product studio · IT advisory</span>
             <h1 className="h-display">
-              Bringing dreams to <span className="grad-text">digital life.</span>
+              Bringing ideas<br /> <span className="grad-text">to life.</span>
             </h1>
             <p className="lead">
               For a decade we’ve turned ideas into brands, websites and platforms. We build our own products — and we’ll help you build yours.
@@ -56,11 +57,11 @@ export default function Home() {
           <div className="split">
             <div>
               <span className="eyebrow">About Shedfactory</span>
-              <h2 className="h-section">We bridge the gap between a dream and the product people use.</h2>
+              <h2 className="h-section">We bridge the gap between an idea and the product people use.</h2>
             </div>
             <div>
               <p className="lead">
-                Every great business starts with a dream. Our clients bring the vision and the passion; we bring the creative and technical expertise to give it form — compelling brands, engaging websites, powerful web applications and marketing that delivers.
+                Every great business starts with an idea. Our clients bring the vision and the passion; we bring the creative and technical expertise to give it form — compelling brands, engaging websites, powerful web applications and marketing that delivers.
               </p>
               <Link href="/about" className="btn btn--ghost" style={{ marginTop: 10 }}>
                 Our story <ArrowRight size={18} />
@@ -87,9 +88,15 @@ export default function Home() {
         <div className="wrap">
           <div className="section-head">
             <span className="eyebrow">Our expertise</span>
-            <h2 className="h-section">How we bring dreams to life</h2>
+            <h2 className="h-section">How we bring ideas to life</h2>
           </div>
           <ServiceGrid />
+        </div>
+      </section>
+
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <AdvisoryBand />
         </div>
       </section>
 
@@ -131,7 +138,7 @@ export default function Home() {
           <div className="section-head" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'end', maxWidth: 'none', gap: 20, flexWrap: 'wrap' }}>
             <div>
               <span className="eyebrow">Featured work</span>
-              <h2 className="h-section" style={{ margin: 0 }}>Dreams we’ve brought to life</h2>
+              <h2 className="h-section" style={{ margin: 0 }}>Ideas we’ve brought to life</h2>
             </div>
             <Link href="/work" className="btn btn--ghost">All work <ArrowRight size={18} /></Link>
           </div>

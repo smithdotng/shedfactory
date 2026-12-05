@@ -6,7 +6,7 @@ import ContactForm from '@/components/ContactForm';
 
 export const metadata = pageMeta({
   title: 'Contact Us',
-  description: 'Ready to bring your dream to life? Get in touch with Shedfactory in the UK or Nigeria to start your project.',
+  description: 'Ready to bring your idea to life? Get in touch with Shedfactory in the UK or Nigeria to start your project.',
   path: '/contact',
   image: '/og/contact.jpg',
 });

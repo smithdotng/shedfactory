@@ -1,11 +1,12 @@
 import { pageMeta } from '@/lib/seo';
 import PageHero from '@/components/PageHero';
 import CtaBand from '@/components/CtaBand';
+import AdvisoryBand from '@/components/AdvisoryBand';
 import { ServiceGrid, ProcessSteps, Stats } from '@/components/Sections';
 
 export const metadata = pageMeta({
   title: 'Our Services',
-  description: 'Brand strategy, web and app development, UI/UX design, digital marketing, content creation and startup venture building.',
+  description: 'Brand strategy, web and app development, UI/UX design, digital marketing, content creation, startup venture building and IT consulting through Shedfactory Advisory.',
   path: '/services',
   image: '/og/services.jpg',
 });
@@ -18,12 +19,15 @@ export default function Services() {
       <PageHero
         crumbs={[{ label: 'Services' }]}
         eyebrow="What we do"
-        title={<>Everything a dream needs to <span className="grad-text">go live.</span></>}
+        title={<>Everything an idea needs to <span className="grad-text">go live.</span></>}
         lead="Strategy, brand, design, engineering and marketing — under one roof, so nothing gets lost between agencies."
         bg="/assets/images/backgrounds/page-header-bg-services.jpg"
       />
       <section className="section">
         <div className="wrap"><ServiceGrid /></div>
+      </section>
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="wrap"><AdvisoryBand /></div>
       </section>
       <section className="section section--raised">
         <div className="wrap">

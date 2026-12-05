@@ -6,13 +6,13 @@ import { Stats, Testimonials, ProductCards } from '@/components/Sections';
 
 export const metadata = pageMeta({
   title: 'About Us',
-  description: 'Shedfactory’s story: ten years of turning dreams into brands, websites and platforms across the UK and Nigeria.',
+  description: 'Shedfactory’s story: ten years of turning ideas into brands, websites and platforms across the UK and Nigeria.',
   path: '/about',
   image: '/og/about.jpg',
 });
 
 const values = [
-  { title: 'Every dream matters', text: 'Big or small, every idea gets our full attention and honest advice.', img: '/assets/images/philosophy/vision.jpg' },
+  { title: 'Every idea matters', text: 'Big or small, every project gets our full attention and honest advice.', img: '/assets/images/philosophy/vision.jpg' },
   { title: 'True partnership', text: 'We become an extension of your team, not just a supplier on a project.', img: '/assets/images/philosophy/partnership.jpg' },
   { title: 'Creative excellence', text: 'Strategy, design and engineering held to the same high standard.', img: '/assets/images/philosophy/excellence.jpg' },
 ];
@@ -23,8 +23,8 @@ export default function About() {
       <PageHero
         crumbs={[{ label: 'About' }]}
         eyebrow="Our story"
-        title={<>Ten years of bringing <span className="grad-text">dreams to digital life.</span></>}
-        lead="Shedfactory was founded on a simple belief: every great business starts with a dream, but dreams need the right partner to become reality."
+        title={<>Ten years of bringing <span className="grad-text">ideas to life.</span></>}
+        lead="Shedfactory was founded on a simple belief: every great business starts with an idea, but ideas need the right partner to become reality."
         bg="/assets/images/backgrounds/page-header-bg-about.jpg"
       />
       <section className="section">

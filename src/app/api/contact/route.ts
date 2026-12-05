@@ -16,7 +16,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ success: false, message: 'Please fill in your name, a valid email and a message.' }, { status: 400 });
   }
 
-  const type = body.type === 'startup' ? 'startup' : 'general';
+  const type = body.type === 'startup' || body.type === 'advisory' ? body.type : 'general';
+  const area = clean(body.area, 120);
   const stage = clean(body.stage, 120);
   const company = clean(body.company, 200);
 
@@ -26,7 +27,12 @@ export async function POST(req: Request) {
       name,
       email,
       phone: clean(body.phone, 60),
-      subject: type === 'startup' ? `Startup enquiry${company ? `: ${company}` : ''}` : clean(body.subject, 200),
+      subject:
+        type === 'startup'
+          ? `Startup enquiry${company ? `: ${company}` : ''}`
+          : type === 'advisory'
+            ? `Advisory enquiry: ${area || 'General'}${company ? ` (${company})` : ''}`
+            : clean(body.subject, 200),
       message,
       type,
       company,

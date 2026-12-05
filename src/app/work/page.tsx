@@ -16,7 +16,7 @@ export default function Work() {
       <PageHero
         crumbs={[{ label: 'Work' }]}
         eyebrow="Featured work"
-        title={<>Dreams we’ve <span className="grad-text">brought to life.</span></>}
+        title={<>Ideas we’ve <span className="grad-text">brought to life.</span></>}
         lead="Brands, websites, booking engines and portals for businesses across the UK and Nigeria."
       />
       <section className="section">
