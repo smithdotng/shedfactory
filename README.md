@@ -17,9 +17,14 @@ Website for Shedfactory Limited: a digital creative agency and product studio. B
 | `/contact` | Contact form, offices, WhatsApp, email |
 | `/videos` | Product videos (also on the home page and each product's page) |
 | `/blog` and `/blog/[slug]` | Blog (posts are markdown files in `content/blog/`), RSS at `/blog/rss.xml` |
-| `/admin` | Messages and subscribers (basic auth) |
+| `/quiz` | People Framework quiz: Self quiz and Peer view (360). Collects basic details, saves results and emails them |
+| `/admin` | Messages, quiz results and subscribers (basic auth) |
 
 Old Express URLs (`/brand-strategy`, `/web-development`, `/ui-ux`, `/digital-marketing`, `/content`, `/portfolio`, `/case-studies`) permanently redirect to their new homes.
+
+## People Framework quiz
+
+`/quiz` has two tabs. **Self quiz**: 22 forced choices; before the result, people give their name, email and (optionally) organisation, role, sector, country and phone, and tick consent. **Peer view (360)**: colleagues rate someone and get a code (optionally emailed to that person); the person pastes their own code and colleagues' codes into Compare. Results are saved in the `quizresults` collection, listed in `/admin`, and emailed. Questions, scoring and answer codes live in `src/lib/people-framework.ts`; never reorder or remove a question's options, or old codes will decode wrongly. Email templates are in `src/lib/quiz-emails.ts`.
 
 ## Editing content
 
@@ -66,6 +71,8 @@ npm run dev                  # http://localhost:3000
 | `ADMIN_USERNAME`, `ADMIN_PASSWORD` | Required for `/admin`. If either is missing, admin stays locked. |
 | `NEXT_PUBLIC_RECAPTCHA_SITE_KEY`, `RECAPTCHA_SECRET_KEY` | Google reCAPTCHA v3 keys for the contact, startup, Advisory and newsletter forms. If unset, forms work without the check. |
 | `RECAPTCHA_MIN_SCORE` | Optional. Lowest score accepted, 0.0–1.0 (default 0.5). Lower it if real visitors get blocked. |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | Email account used to send quiz results (Hostinger: `smtp.hostinger.com`, port `465`). Without `SMTP_USER`/`SMTP_PASS`, results are still saved and shown, but not emailed. |
+| `MAIL_FROM`, `MAIL_REPLY_TO` | Optional sender name/address and reply-to for quiz emails (default reply-to `stanley@shedfactory.co`) |
 | `NEXT_PUBLIC_SITE_URL` | Canonical URL for metadata and the sitemap (default `https://shedfactory.co`) |
 
 ## Deploying

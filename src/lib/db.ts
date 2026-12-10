@@ -33,7 +33,32 @@ const contactSchema = new Schema({
   submittedAt: { type: Date, default: Date.now },
 });
 
+// People Framework quiz: self results, 360 comparisons, and peer codes sent to someone by email.
+const quizResultSchema = new Schema({
+  kind: { type: String, required: true }, // 'self' | 'compare' | 'peer'
+  name: { type: String, trim: true },
+  email: { type: String, lowercase: true, trim: true },
+  phone: String,
+  organisation: String,
+  role: String,
+  sector: String,
+  country: String,
+  code: String, // self or peer answer code
+  answers: [Number],
+  scores: { type: Schema.Types.Mixed },
+  primary: String,
+  secondary: String,
+  peerCount: Number, // compare only
+  peerCodes: [String], // compare only
+  rateeName: String, // peer only
+  marketingOptIn: { type: Boolean, default: false },
+  emailSent: { type: Boolean, default: false },
+  ip: String,
+  submittedAt: { type: Date, default: Date.now },
+});
+
 export const Subscriber = models.Subscriber || model('Subscriber', subscriberSchema);
+export const QuizResult = models.QuizResult || model('QuizResult', quizResultSchema);
 export const Contact = models.Contact || model('Contact', contactSchema);
 
 export const isEmail = (e: unknown): e is string =>
