@@ -11,6 +11,8 @@ People are different. Every manager, pastor, teacher and founder knows this, yet
 
 I built **the People Framework** to give those differences a shared language. It's a simple way to see where each person adds the most value, why certain people keep clashing, and what a team is missing when things stall.
 
+**Want to know where you fit? [Take the free People Framework quiz →](/quiz)** It takes about five minutes, and we'll email you your result.
+
 ## Four families, eight types
 
 The framework sorts people into four families. Each family splits into two types: one that works **inward**, on the substance of the work itself, and one that works **outward**, across people and boundaries.
