@@ -9,6 +9,7 @@ import { getRecaptchaToken, loadRecaptcha } from '@/lib/recaptcha-client';
 import RecaptchaNotice from './RecaptchaNotice';
 import QuizResultCard, { Bars, Cta } from './QuizResultCard';
 import ShareResult from './ShareResult';
+import { track } from '@/lib/analytics';
 
 const SECTORS = ['Business / private sector', 'Church / ministry', 'Education', 'Government / public sector', 'NGO / non-profit', 'Student', 'Other'];
 // Bring the top of the quiz (not the page hero) into view when the step changes.
@@ -48,6 +49,7 @@ function Quiz({ name, onDone }: { name?: string; onDone: (idx: number[]) => void
   const q = QUESTIONS[i];
 
   function pick(k: number) {
+    if (i === 0 && ans[0] === null) track('quiz_start', { quiz_mode: name ? 'peer_rating' : 'self' });
     const next = [...ans]; next[i] = k; setAns(next);
     clearTimeout(timer.current);
     timer.current = setTimeout(() => (i < QUESTIONS.length - 1 ? setI(i + 1) : onDone(next as number[])), 220);
@@ -130,6 +132,8 @@ function SelfTab({ goPeer }: { goPeer: () => void }) {
     setBusy(false);
     if (!r.success) { setErr(r.message || 'Please check your details.'); return; }
     store.set('pf-name', String(d.name)); store.set('pf-email', String(d.email)); store.set('pf-self', encode(idx, false));
+    track('quiz_complete', { quiz_mode: 'self', primary_type: rank(score(idx))[0], sector: String(d.sector || '') });
+    track('generate_lead', { form: 'quiz', workshop_opt_in: d.marketingOptIn === true });
     setMailNote(r.emailSent ? `We’ve emailed your result to ${d.email}.` : 'Your result is saved. We couldn’t send the email just now, so keep a copy of your code below.');
     setStage('result'); toQuiz();
   }
@@ -193,7 +197,7 @@ function PeerTab() {
     </form>
   );
 
-  if (view === 'rateQuiz') return <Quiz name={ratee.trim()} onDone={(a) => { setPeerIdx(a); go('rateDone'); }} />;
+  if (view === 'rateQuiz') return <Quiz name={ratee.trim()} onDone={(a) => { setPeerIdx(a); track('quiz_complete', { quiz_mode: 'peer_rating' }); go('rateDone'); }} />;
 
   if (view === 'rateDone') {
     const code = encode(peerIdx, true), n = ratee.trim();
@@ -243,6 +247,8 @@ function PeerTab() {
         store.set('pf-name', String(d.name)); store.set('pf-email', String(d.email));
         setNote(r.emailSent ? `We’ve emailed the comparison to ${d.email}.` : 'We couldn’t send the email just now, but here’s your comparison.');
         setCmp({ self: score(me.idx), peers: good.map(score), skipped });
+        track('quiz_compare', { peer_count: good.length });
+        track('generate_lead', { form: 'quiz_compare', workshop_opt_in: d.marketingOptIn === true });
         setView('compareResult'); toQuiz();
       }} />
       <button className="btn btn--ghost" style={{ justifySelf: 'start' }} onClick={() => go('home')}>Back</button>
@@ -293,6 +299,7 @@ function FindResult() {
         const d = decode(code);
         if (!d) { setCodeErr('That code doesn’t look right. It starts PF-S and is in your result email.'); return; }
         if (d.peer) { setCodeErr('That’s a peer code. Paste it into Peer view → Compare instead.'); return; }
+        track('quiz_result_recover', { method: 'code' });
         location.href = `/quiz/r/${encode(d.idx, false)}`;
       }}>
         <label htmlFor="pfq-find-code">Have your result code?</label>
@@ -304,6 +311,7 @@ function FindResult() {
         const f = new FormData(e.currentTarget);
         setBusy(true); setNote(null);
         const r = await post({ email: f.get('email'), website: f.get('website') }, '/api/quiz/recover', 'quiz_recover');
+        track('quiz_result_recover', { method: 'email' });
         setBusy(false);
         setNote({ ok: r.success, text: r.message || (r.success ? 'Sent.' : 'Something went wrong.') });
       }}>

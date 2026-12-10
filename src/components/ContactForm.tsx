@@ -1,5 +1,6 @@
 'use client';
 
+import { track } from '@/lib/analytics';
 import { useState } from 'react';
 import { Send } from 'lucide-react';
 import { advisory } from '@/lib/content';
@@ -34,6 +35,7 @@ export default function ContactForm({ variant = 'general' }: { variant?: Variant
       const data = await res.json();
       if (data.success) {
         setStatus('ok');
+        track('generate_lead', { form: 'contact' });
         setMsg('Thank you — we’ve received your message and will get back to you within 24 hours.');
         form.reset();
       } else {

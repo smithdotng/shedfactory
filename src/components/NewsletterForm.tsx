@@ -1,5 +1,6 @@
 'use client';
 
+import { track } from '@/lib/analytics';
 import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { getRecaptchaToken, loadRecaptcha } from '@/lib/recaptcha-client';
@@ -28,7 +29,10 @@ export default function NewsletterForm() {
       });
       const data = await res.json();
       setState({ status: data.success ? 'ok' : 'err', msg: data.message });
-      if (data.success) form.reset();
+      if (data.success) {
+        form.reset();
+        track('sign_up', { method: 'newsletter' });
+      }
     } catch {
       setState({ status: 'err', msg: 'Something went wrong. Please try again.' });
     }
