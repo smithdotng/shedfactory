@@ -73,6 +73,7 @@ npm run dev                  # http://localhost:3000
 | `RECAPTCHA_MIN_SCORE` | Optional. Lowest score accepted, 0.0–1.0 (default 0.5). Lower it if real visitors get blocked. |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | Email account used to send quiz results (Hostinger: `smtp.hostinger.com`, port `465`). Without `SMTP_USER`/`SMTP_PASS`, results are still saved and shown, but not emailed. |
 | `MAIL_FROM`, `MAIL_REPLY_TO` | Optional sender name/address and reply-to for quiz emails (default reply-to `stanley@shedfactory.co`) |
+| `NEXT_PUBLIC_GA_ID` | Google Analytics 4 Measurement ID (`G-…`). Adds the GA tag to every page and sends quiz and form events (`quiz_start`, `quiz_complete`, `quiz_compare`, `share`, `generate_lead`, `sign_up`, `quiz_result_recover`). Never sends names or emails. Empty = analytics off. |
 | `NEXT_PUBLIC_SITE_URL` | Canonical URL for metadata and the sitemap (default `https://shedfactory.co`) |
 
 ## Deploying
