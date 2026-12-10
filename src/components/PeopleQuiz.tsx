@@ -2,26 +2,27 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  TYPES, FAMILIES, OPP_TENSION, QUESTIONS, score, rank, clarity, consistent, compareViews, encode, decode,
-  type Scores, type TypeKey,
+  TYPES, FAMILIES, QUESTIONS, score, rank, compareViews, encode, decode,
+  type Scores,
 } from '@/lib/people-framework';
 import { getRecaptchaToken, loadRecaptcha } from '@/lib/recaptcha-client';
 import RecaptchaNotice from './RecaptchaNotice';
+import QuizResultCard, { Bars, Cta } from './QuizResultCard';
+import ShareResult from './ShareResult';
 
 const SECTORS = ['Business / private sector', 'Church / ministry', 'Education', 'Government / public sector', 'NGO / non-profit', 'Student', 'Other'];
 // Bring the top of the quiz (not the page hero) into view when the step changes.
 const toQuiz = () => document.querySelector('.pfq')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-const famColor = (k: TypeKey) => FAMILIES[TYPES[k].f].c;
 const store = {
   get: (k: string) => { try { return localStorage.getItem(k) || ''; } catch { return ''; } },
   set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* storage off */ } },
 };
 
-async function post(body: Record<string, unknown>) {
+async function post(body: Record<string, unknown>, path = '/api/quiz', action = 'quiz') {
   let recaptchaToken = '';
-  try { recaptchaToken = await getRecaptchaToken('quiz'); } catch { return { success: false, message: 'Our spam check couldn’t load. Check your connection and try again.' }; }
+  try { recaptchaToken = await getRecaptchaToken(action); } catch { return { success: false, message: 'Our spam check couldn’t load. Check your connection and try again.' }; }
   try {
-    const res = await fetch('/api/quiz', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, recaptchaToken }) });
+    const res = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, recaptchaToken }) });
     return (await res.json()) as { success: boolean; message?: string; emailSent?: boolean };
   } catch {
     return { success: false, message: 'Something went wrong. Please try again.' };
@@ -85,20 +86,6 @@ function Quiz({ name, onDone }: { name?: string; onDone: (idx: number[]) => void
 }
 
 /* ---------- Shared bits ---------- */
-function Bars({ rows }: { rows: { k: TypeKey; vals: number[] }[] }) {
-  return (
-    <div className="pfq-rows">
-      {rows.map((r) => (
-        <div className="pfq-row" key={r.k}>
-          <span>{TYPES[r.k].n}</span>
-          <div className="pfq-tracks">{r.vals.map((v, j) => <s key={j}><i style={{ width: `${v}%`, background: j ? '#F4EFE8' : famColor(r.k) }} /></s>)}</div>
-          <span className="pfq-num">{r.vals.map((v) => `${v}%`).join(' / ')}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 function Details({ title, lead, button, busy, onSubmit, err }: { title: string; lead: string; button: string; busy: boolean; err: string; onSubmit: (d: Record<string, unknown>) => void }) {
   return (
     <form className="pfq-card form" onFocus={() => loadRecaptcha().catch(() => {})} onSubmit={(e) => {
@@ -127,14 +114,6 @@ function Details({ title, lead, button, busy, onSubmit, err }: { title: string; 
   );
 }
 
-const Cta = () => (
-  <div className="pfq-cta">
-    <h3>Want this for your whole team?</h3>
-    <p>Shedfactory can map your team, run a workshop and show you where your people are strongest and where you’re exposed.</p>
-    <p>Email <a href="mailto:stanley@shedfactory.co">stanley@shedfactory.co</a> · <a href="/blog/the-people-framework">Read about the framework</a></p>
-  </div>
-);
-
 /* ---------- Self tab ---------- */
 function SelfTab({ goPeer }: { goPeer: () => void }) {
   const [stage, setStage] = useState<'quiz' | 'details' | 'result'>('quiz');
@@ -158,37 +137,22 @@ function SelfTab({ goPeer }: { goPeer: () => void }) {
   if (stage === 'quiz') return <Quiz key={run} onDone={(a) => { setIdx(a); setStage('details'); toQuiz(); }} />;
   if (stage === 'details') return <Details title="Where should we send your result?" lead="Your result appears on the next screen and we’ll email you a copy to keep." button="See my result" busy={busy} err={err} onSubmit={submit} />;
 
-  const pc = score(idx), o = rank(pc), tp = TYPES[o[0]], ts = TYPES[o[1]], fam = FAMILIES[tp.f], of = FAMILIES[fam.opp];
-  const c = clarity(pc), code = encode(idx, false);
+  const pc = score(idx), o = rank(pc), tp = TYPES[o[0]], ts = TYPES[o[1]], code = encode(idx, false);
   return (
-    <div className="pfq-res">
-      <div className="pfq-res-head">
-        <small>Your primary type</small>
-        <h2>{tp.n}</h2>
-        <div className="pfq-br">({tp.b}) · works {tp.d}</div>
-        <div>Family: <strong>{fam.n}</strong> ({fam.b}) · Stage: {fam.st}</div>
-      </div>
-      <div className="pfq-res-body">
-        {mailNote && <p className="form-note form-note--ok" style={{ margin: 0 }}>{mailNote}</p>}
-        <p className="pfq-quote">“{tp.q}”</p>
-        <div className="pfq-pair"><div className="pfq-box"><h3>Your gift</h3><p>{tp.g}</p></div><div className="pfq-box"><h3>Your shadow</h3><p>{tp.s}</p></div></div>
-        <p>Your secondary type is <strong className="pfq-hl">{ts.n} ({ts.b})</strong>, so your profile is <strong className="pfq-hl">{tp.sh}–{ts.sh}</strong>.</p>
-        <div className="pfq-box"><h3>How clear is your result?</h3>
-          <p>{c.level === 'clear' ? <><strong>Clear.</strong> {tp.n} leads your next type by {c.gap} points.</> : c.level === 'fairly clear' ? <><strong>Fairly clear.</strong> {tp.n} and {ts.n} are close, so read both: you may lean on each in different settings.</> : <><strong>A genuine blend.</strong> Your top two are almost level; think of yourself as a {tp.sh}–{ts.sh} blend.</>}</p>
-          <p className="muted pfq-small">{consistent(idx, o[0]) ? 'Consistency check: the criticism you said you hear matches your family, which usually means your answers reflect what you really do.' : 'Consistency check: the criticism you said you hear belongs to a different family. The Peer view will show how others see you.'}</p>
-        </div>
-        <div><h3 className="pfq-h">Your full profile</h3><Bars rows={o.map((k) => ({ k, vals: [pc[k]] }))} /></div>
-        <div className="pfq-box"><h3>Who you need most</h3><p>Your opposite family is <strong>{of.n}</strong> ({of.b}). Expect some friction, {OPP_TENSION[tp.f % 2]}, but teams work best when both are in the room.</p></div>
-        <div className="pfq-box"><h3>Your code, for the Peer view</h3><div className="pfq-code">{code}</div><p className="muted pfq-small">Paste this into Peer view → Compare, alongside your colleagues’ codes.</p></div>
+    <QuizResultCard
+      idx={idx}
+      own
+      note={mailNote && <p className="form-note form-note--ok" style={{ margin: 0 }}>{mailNote} Your result also lives at <a href={`/quiz/r/${code}`}>shedfactory.co/quiz/r/{code}</a>, so you can come back to it any time.</p>}
+      actions={
         <div className="btn-row">
           <button className="btn btn--primary" onClick={goPeer}>Get peer feedback</button>
-          <button className="btn btn--ghost" onClick={() => copy(`My People Framework result: ${tp.n} (${tp.b}), with ${ts.n} (${ts.b}) as my secondary type. Find yours at https://shedfactory.co/quiz`)}>Copy my result</button>
+          <ShareResult code={code} typeOne={tp.one} />
+          <button className="btn btn--ghost" onClick={() => copy(`My People Framework result: ${tp.n} (${tp.b}), with ${ts.n} (${ts.b}) as my secondary type. See it at https://shedfactory.co/quiz/r/${code}`)}>Copy my result</button>
           <button className="btn btn--ghost" onClick={() => { setRun(run + 1); setStage('quiz'); setMailNote(''); toQuiz(); }}>Take it again</button>
           <span className="muted pfq-small" role="status">{msg}</span>
         </div>
-        <Cta />
-      </div>
-    </div>
+      }
+    />
   );
 }
 
@@ -311,6 +275,47 @@ function PeerTab() {
   );
 }
 
+/* ---------- Find a past result ---------- */
+function FindResult() {
+  const [last, setLast] = useState('');
+  const [code, setCode] = useState('');
+  const [codeErr, setCodeErr] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
+  useEffect(() => { const c = store.get('pf-self'); if (decode(c)?.peer === false) setLast(c); }, []);
+
+  return (
+    <div className="pfq-find">
+      <h3>Taken the quiz before?</h3>
+      {last && <p><a className="btn btn--ghost" href={`/quiz/r/${last}`}>Open your last result</a> <span className="muted pfq-small">Saved on this device.</span></p>}
+      <form className="pfq-inline" onSubmit={(e) => {
+        e.preventDefault();
+        const d = decode(code);
+        if (!d) { setCodeErr('That code doesn’t look right. It starts PF-S and is in your result email.'); return; }
+        if (d.peer) { setCodeErr('That’s a peer code. Paste it into Peer view → Compare instead.'); return; }
+        location.href = `/quiz/r/${encode(d.idx, false)}`;
+      }}>
+        <label htmlFor="pfq-find-code">Have your result code?</label>
+        <div><input id="pfq-find-code" value={code} onChange={(e) => { setCode(e.target.value); setCodeErr(''); }} placeholder="PF-S-…" autoComplete="off" /><button className="btn btn--ghost">Open</button></div>
+        {codeErr && <p className="form-note form-note--err">{codeErr}</p>}
+      </form>
+      <form className="pfq-inline" onFocus={() => loadRecaptcha().catch(() => {})} onSubmit={async (e) => {
+        e.preventDefault();
+        const f = new FormData(e.currentTarget);
+        setBusy(true); setNote(null);
+        const r = await post({ email: f.get('email'), website: f.get('website') }, '/api/quiz/recover', 'quiz_recover');
+        setBusy(false);
+        setNote({ ok: r.success, text: r.message || (r.success ? 'Sent.' : 'Something went wrong.') });
+      }}>
+        <div className="hp" aria-hidden="true"><label htmlFor="pfq-find-hp">Leave this empty</label><input id="pfq-find-hp" name="website" tabIndex={-1} autoComplete="off" /></div>
+        <label htmlFor="pfq-find-email">Or get your past results by email</label>
+        <div><input id="pfq-find-email" name="email" type="email" required placeholder="The email you used" autoComplete="email" defaultValue={store.get('pf-email')} /><button className="btn btn--ghost" disabled={busy}>{busy ? 'Sending…' : 'Email me'}</button></div>
+        {note && <p className={`form-note ${note.ok ? 'form-note--ok' : 'form-note--err'}`}>{note.text}</p>}
+      </form>
+    </div>
+  );
+}
+
 /* ---------- Tabs ---------- */
 export default function PeopleQuiz() {
   const [tab, setTab] = useState<'self' | 'peer'>('self');
@@ -344,6 +349,7 @@ export default function PeopleQuiz() {
           <div className={tab === 'self' ? 'on' : ''}><b>Self quiz: how you see yourself</b>22 forced choices, about 5 minutes. Quick and private, but it can only reflect your own view of yourself.</div>
           <div className={tab === 'peer' ? 'on' : ''}><b>Peer view: how others see you</b>2–4 colleagues answer the same questions about you. You compare their view with yours. Harder to game, and it shows your blind spots.</div>
         </div>
+        <FindResult />
       </div>
     </div>
   );

@@ -57,6 +57,7 @@ ${box('How clear is your result?', `${clar}<br><span style="color:#5C6B7F;font-s
 <div style="font-size:15px;font-weight:bold;margin:20px 0 8px">Your full profile</div>
 ${barsHtml(o.map((k) => ({ label: TYPES[k].n, color: FAMILIES[TYPES[k].f].c, vals: [pc[k]] })))}
 ${box('Who you need most', `Your opposite family is <strong>${of.n}</strong> (${of.b}). Expect some friction, ${OPP_TENSION[tp.f % 2]}, but teams work best when both are in the room.`)}
+<p style="text-align:center;margin:22px 0"><a href="${SITE}/quiz/r/${code}" style="display:inline-block;background:${NAVY};color:#F7F5F0;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:999px">View or share your result online</a></p>
 ${box('Your code, for the Peer view', `<div style="font-family:Courier New,monospace;font-size:22px;font-weight:bold;letter-spacing:1px">${code}</div><span style="color:#5C6B7F;font-size:14px">Ask 2–4 colleagues to rate you at <a href="${SITE}/quiz#peer" style="color:#5C6B7F">${SITE.replace('https://', '')}/quiz</a>, then compare their codes with this one.</span>`)}`,
   );
   const text = `${name}, your People Framework result
@@ -71,6 +72,7 @@ How clear: ${clar}
 Full profile:
 ${o.map((k) => `- ${TYPES[k].n}: ${pc[k]}%`).join('\n')}
 
+View or share your result online: ${SITE}/quiz/r/${code}
 Your code for the Peer view: ${code}
 Get peer feedback: ${SITE}/quiz#peer
 
@@ -120,4 +122,20 @@ export function peerCodeEmail(raterName: string, rateeName: string, code: string
   );
   const text = `Hi ${rateeName}, ${raterName} rated you in the People Framework.\n\nTheir peer code: ${code}\n\nCompare it at ${SITE}/quiz#peer (Peer view → Compare results).\n\nThe People Framework, designed by Stanley Ebosie (Hugo) · Shedfactory`;
   return { subject: `${raterName} sent you a People Framework peer code`, html, text };
+}
+
+export function recoverEmail(results: { code: string; primary?: string; submittedAt: Date }[]) {
+  const fmt = (d: Date) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  const name = (k?: string) => (k && k in TYPES ? `${TYPES[k as TypeKey].n} (${TYPES[k as TypeKey].b})` : 'Your result');
+  const rows = results
+    .map((r) => `<tr><td style="padding:12px 0;border-bottom:1px solid #E2DDD3"><a href="${SITE}/quiz/r/${r.code}" style="color:${NAVY};font-weight:bold;font-size:17px">${name(r.primary)}</a><br><span style="color:#5C6B7F;font-size:14px">Taken ${fmt(r.submittedAt)} · code ${r.code}</span></td></tr>`)
+    .join('');
+  const html = shell(
+    'Your People Framework results',
+    `<p style="margin:0 0 8px">Here ${results.length > 1 ? `are the ${results.length} results` : 'is the result'} saved for this email address. Tap one to open it.</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows}</table>
+<p style="color:#5C6B7F;font-size:14px;margin-top:16px">Didn’t ask for this? You can ignore this email; nothing has changed.</p>`,
+  );
+  const text = `Your People Framework results\n\n${results.map((r) => `- ${name(r.primary)}, taken ${fmt(r.submittedAt)}: ${SITE}/quiz/r/${r.code}`).join('\n')}\n\nDidn't ask for this? You can ignore this email.\n\nThe People Framework, designed by Stanley Ebosie (Hugo) · Shedfactory`;
+  return { subject: 'Your People Framework results', html, text };
 }

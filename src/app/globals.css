@@ -521,3 +521,16 @@ a.work-card { display: block; }
   .pfq-row { grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr) auto; font-size: 14px; }
   .pfq .form { grid-template-columns: minmax(0, 1fr); }
 }
+
+.pfq-share { display: contents; }
+.pfq-share-menu { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 8px; }
+.pfq-share-menu a, .pfq-share-menu button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--ink-3); color: var(--text); font: 600 15px var(--font); cursor: pointer; text-decoration: none; }
+.pfq-share-menu a:hover, .pfq-share-menu button:hover { border-color: var(--peach); }
+.pfq-find { display: grid; gap: 16px; margin-top: 12px; padding: 20px; border: 1px solid var(--line); border-radius: 14px; }
+.pfq-find h3 { margin: 0; font-size: 17px; }
+.pfq-find p { margin: 0; }
+.pfq-inline { display: grid; gap: 8px; }
+.pfq-inline label { font-size: 14px; color: var(--muted); }
+.pfq-inline > div { display: flex; gap: 10px; flex-wrap: wrap; }
+.pfq-inline input { flex: 1 1 220px; min-height: 50px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--ink-3); color: var(--text); font: 16px var(--font); }
+.pfq-inline .btn { padding: 12px 22px; }
