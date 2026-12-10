@@ -88,7 +88,7 @@ export default async function Admin() {
         </div>
 
         <h2 style={{ fontSize: 24, marginTop: 50 }}>People Framework quiz ({quiz.length})</h2>
-        <p className="muted" style={{ marginTop: 6 }}>Self results, 360 comparisons and peer codes emailed to someone. ★ = wants to hear about team workshops.</p>
+        <p className="muted" style={{ marginTop: 6 }}>Self results, 360 comparisons and peer codes emailed to someone. ★ = ticked “I’d like to hear about workshops for teams”. Use “View full result” to see everything for an entry.</p>
         <div className="admin-scroll">
           <table className="admin-table">
             <thead><tr><th>Date</th><th>Kind</th><th>Person</th><th>Organisation / role</th><th>Result</th><th>Email sent</th><th /></tr></thead>
@@ -101,7 +101,10 @@ export default async function Admin() {
                     {q.kind === 'peer' ? <>{q.name} rated {q.rateeName}<br /><span className="muted">sent to {q.email}</span></> : <>{q.marketingOptIn ? '★ ' : ''}{q.name}<br /><a href={`mailto:${q.email}`} className="muted">{q.email}</a>{q.phone && <><br /><span className="muted">{q.phone}</span></>}</>}
                   </td>
                   <td>{q.organisation}{q.role && <><br /><span className="muted">{q.role}</span></>}{(q.sector || q.country) && <><br /><span className="muted">{[q.sector, q.country].filter(Boolean).join(' · ')}</span></>}</td>
-                  <td>{typeName(q.primary)}{q.secondary && <><br /><span className="muted">then {typeName(q.secondary)}</span></>}</td>
+                  <td>
+                    {typeName(q.primary)}{q.secondary && <><br /><span className="muted">then {typeName(q.secondary)}</span></>}
+                    <br /><a href={`/admin/quiz/${q._id.toString()}`}>View full result →</a>
+                  </td>
                   <td>{q.emailSent ? 'Yes' : 'No'}</td>
                   <td><form action={deleteQuiz}><input type="hidden" name="id" value={q._id.toString()} /><button className="link-btn">Delete</button></form></td>
                 </tr>
