@@ -93,6 +93,10 @@ The same patterns appear wherever people gather to build something.
 
 It isn't a clinical or psychometric assessment, and it shouldn't be used to exclude anyone. It's a practical lens: a shared vocabulary that helps people value contributions that don't look like their own.
 
+## Find out where you fit
+
+Take the free [People Framework quiz](/quiz). It takes about five minutes, and we'll email you your result. Then ask two to four colleagues to rate you in the quiz's Peer view, and see how their view of you compares with your own.
+
 ## Bring the People Framework to your organisation
 
 At Shedfactory, we help organisations get the best from their people. We can come in and work with your team to:
