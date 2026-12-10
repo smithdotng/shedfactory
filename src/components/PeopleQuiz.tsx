@@ -9,6 +9,8 @@ import { getRecaptchaToken, loadRecaptcha } from '@/lib/recaptcha-client';
 import RecaptchaNotice from './RecaptchaNotice';
 
 const SECTORS = ['Business / private sector', 'Church / ministry', 'Education', 'Government / public sector', 'NGO / non-profit', 'Student', 'Other'];
+// Bring the top of the quiz (not the page hero) into view when the step changes.
+const toQuiz = () => document.querySelector('.pfq')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 const famColor = (k: TypeKey) => FAMILIES[TYPES[k].f].c;
 const store = {
   get: (k: string) => { try { return localStorage.getItem(k) || ''; } catch { return ''; } },
@@ -150,10 +152,10 @@ function SelfTab({ goPeer }: { goPeer: () => void }) {
     if (!r.success) { setErr(r.message || 'Please check your details.'); return; }
     store.set('pf-name', String(d.name)); store.set('pf-email', String(d.email)); store.set('pf-self', encode(idx, false));
     setMailNote(r.emailSent ? `We’ve emailed your result to ${d.email}.` : 'Your result is saved. We couldn’t send the email just now, so keep a copy of your code below.');
-    setStage('result'); scrollTo({ top: 0, behavior: 'smooth' });
+    setStage('result'); toQuiz();
   }
 
-  if (stage === 'quiz') return <Quiz key={run} onDone={(a) => { setIdx(a); setStage('details'); scrollTo({ top: 0 }); }} />;
+  if (stage === 'quiz') return <Quiz key={run} onDone={(a) => { setIdx(a); setStage('details'); toQuiz(); }} />;
   if (stage === 'details') return <Details title="Where should we send your result?" lead="Your result appears on the next screen and we’ll email you a copy to keep." button="See my result" busy={busy} err={err} onSubmit={submit} />;
 
   const pc = score(idx), o = rank(pc), tp = TYPES[o[0]], ts = TYPES[o[1]], fam = FAMILIES[tp.f], of = FAMILIES[fam.opp];
@@ -181,7 +183,7 @@ function SelfTab({ goPeer }: { goPeer: () => void }) {
         <div className="btn-row">
           <button className="btn btn--primary" onClick={goPeer}>Get peer feedback</button>
           <button className="btn btn--ghost" onClick={() => copy(`My People Framework result: ${tp.n} (${tp.b}), with ${ts.n} (${ts.b}) as my secondary type. Find yours at https://shedfactory.co/quiz`)}>Copy my result</button>
-          <button className="btn btn--ghost" onClick={() => { setRun(run + 1); setStage('quiz'); setMailNote(''); scrollTo({ top: 0 }); }}>Take it again</button>
+          <button className="btn btn--ghost" onClick={() => { setRun(run + 1); setStage('quiz'); setMailNote(''); toQuiz(); }}>Take it again</button>
           <span className="muted pfq-small" role="status">{msg}</span>
         </div>
         <Cta />
@@ -203,7 +205,7 @@ function PeerTab() {
   const [peerText, setPeerText] = useState('');
   const [cmp, setCmp] = useState<{ self: Scores; peers: Scores[]; skipped: string[] } | null>(null);
   const { msg, copy } = useCopy();
-  const go = (v: typeof view) => { setErr(''); setNote(''); setView(v); scrollTo({ top: 0, behavior: 'smooth' }); };
+  const go = (v: typeof view) => { setErr(''); setNote(''); setView(v); toQuiz(); };
 
   useEffect(() => { if (view === 'compare' && !selfCode) setSelfCode(store.get('pf-self')); }, [view, selfCode]);
 
@@ -277,7 +279,7 @@ function PeerTab() {
         store.set('pf-name', String(d.name)); store.set('pf-email', String(d.email));
         setNote(r.emailSent ? `We’ve emailed the comparison to ${d.email}.` : 'We couldn’t send the email just now, but here’s your comparison.');
         setCmp({ self: score(me.idx), peers: good.map(score), skipped });
-        setView('compareResult'); scrollTo({ top: 0, behavior: 'smooth' });
+        setView('compareResult'); toQuiz();
       }} />
       <button className="btn btn--ghost" style={{ justifySelf: 'start' }} onClick={() => go('home')}>Back</button>
     </div>
@@ -319,21 +321,30 @@ export default function PeopleQuiz() {
     sync(); addEventListener('hashchange', sync);
     return () => removeEventListener('hashchange', sync);
   }, []);
-  const choose = (t: 'self' | 'peer') => { setTab(t); history.replaceState(null, '', `#${t}`); };
+  const top = useRef<HTMLDivElement>(null);
+  const choose = (t: 'self' | 'peer') => {
+    setTab(t);
+    history.replaceState(null, '', `#${t}`);
+    top.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
   if (!ready) return <div className="pfq"><p className="muted">Loading the quiz…</p></div>;
 
   return (
-    <div className="pfq">
-      <div className="pfq-tabs" role="tablist">
-        <button role="tab" aria-selected={tab === 'self'} className="pfq-tab" onClick={() => choose('self')}>1 · Self quiz</button>
-        <button role="tab" aria-selected={tab === 'peer'} className="pfq-tab" onClick={() => choose('peer')}>2 · Peer view (360)</button>
-      </div>
-      <div className="pfq-diff">
-        <div className={tab === 'self' ? 'on' : ''}><b>Self quiz: how you see yourself</b>22 forced choices, about 5 minutes. Quick and private, but it can only reflect your own view of yourself.</div>
-        <div className={tab === 'peer' ? 'on' : ''}><b>Peer view: how others see you</b>2–4 colleagues answer the same questions about you. You compare their view with yours. Harder to game, and it shows your blind spots.</div>
-      </div>
+    <div className="pfq" ref={top} style={{ scrollMarginTop: 90 }}>
       <div role="tabpanel" hidden={tab !== 'self'}><SelfTab goPeer={() => choose('peer')} /></div>
       <div role="tabpanel" hidden={tab !== 'peer'}><PeerTab /></div>
+      {/* The switcher sits below the quiz, so it never interrupts the flow in progress */}
+      <div className="pfq-switch">
+        <h3>Two ways to use the quiz</h3>
+        <div className="pfq-tabs" role="tablist">
+          <button role="tab" aria-selected={tab === 'self'} className="pfq-tab" onClick={() => choose('self')}>1 · Self quiz</button>
+          <button role="tab" aria-selected={tab === 'peer'} className="pfq-tab" onClick={() => choose('peer')}>2 · Peer view (360)</button>
+        </div>
+        <div className="pfq-diff">
+          <div className={tab === 'self' ? 'on' : ''}><b>Self quiz: how you see yourself</b>22 forced choices, about 5 minutes. Quick and private, but it can only reflect your own view of yourself.</div>
+          <div className={tab === 'peer' ? 'on' : ''}><b>Peer view: how others see you</b>2–4 colleagues answer the same questions about you. You compare their view with yours. Harder to game, and it shows your blind spots.</div>
+        </div>
+      </div>
     </div>
   );
 }
