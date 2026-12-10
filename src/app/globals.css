@@ -76,7 +76,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .btn:hover { transform: translateY(-2px); }
 .btn--primary { background: var(--grad); color: #1a1208; box-shadow: 0 10px 30px -12px rgba(247, 160, 114, 0.7); }
-.btn--ghost { border-color: rgba(255, 255, 255, 0.25); color: var(--text); }
+.btn--ghost { background: transparent; border-color: rgba(255, 255, 255, 0.25); color: var(--text); }
 .btn--ghost:hover { background: rgba(255, 255, 255, 0.06); }
 .btn--dark { background: var(--dark-text); color: var(--cream); }
 .btn:disabled { opacity: 0.6; cursor: wait; transform: none; }
@@ -466,7 +466,10 @@ a.work-card { display: block; }
 .pfq { display: grid; gap: 20px; }
 .pfq [hidden] { display: none !important; }
 .pfq-small { font-size: 14px; }
+.pfq-switch { display: grid; gap: 14px; margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--line); }
+.pfq-switch h3 { margin: 0; font-size: 18px; }
 .pfq-tabs { display: flex; gap: 8px; }
+.pfq .btn--ghost:disabled { opacity: 0.35; cursor: not-allowed; }
 .pfq-tab { flex: 1; min-height: 52px; border-radius: 12px; border: 1px solid var(--line); background: var(--ink-2); color: var(--muted); font: 600 16px var(--font); cursor: pointer; }
 .pfq-tab[aria-selected='true'] { background: var(--grad); color: #1a1208; border-color: transparent; }
 .pfq-diff { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
